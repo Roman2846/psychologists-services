@@ -179,3 +179,153 @@
   line-height: 29px;
   color: #fbfbfb;
 }
+
+@media (max-width: 1199px) {
+  .hero {
+    padding-top: 60px;
+    padding-bottom: 80px;
+  }
+
+  .container {
+    padding: 0 48px;
+    gap: 40px;
+  }
+
+  .content {
+    min-width: 0;
+  }
+
+  .title {
+    font-size: 56px;
+    line-height: 1.1;
+  }
+
+  .imageWrapper {
+    width: 42%;
+    max-width: 464px;
+  }
+
+  .heroImage {
+    width: 100%;
+    height: auto;
+  }
+
+  .experience {
+    left: -30px;
+    bottom: 40px;
+    padding: 20px;
+  }
+
+  .users {
+    right: -20px;
+  }
+
+  .question {
+    left: -20px;
+    top: 35%;
+  }
+}
+
+@media (max-width: 1023px) {
+  .container {
+    flex-direction: column;
+    padding: 0 32px;
+    gap: 48px;
+  }
+
+  .content {
+    width: 100%;
+    max-width: 595px;
+    text-align: center;
+  }
+
+  .description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .link {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto;
+  }
+
+  .imageWrapper {
+    width: 100%;
+    max-width: 464px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    padding-top: 40px;
+    padding-bottom: 48px;
+  }
+
+  .container {
+    padding: 0 16px;
+    gap: 32px;
+  }
+
+  .title {
+    font-size: 40px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .description {
+    font-size: 16px;
+    line-height: 22px;
+    margin-bottom: 28px;
+  }
+
+  .link {
+    padding: 14px 32px;
+    font-size: 16px;
+  }
+
+  .question {
+    width: 32px;
+    height: 32px;
+    left: -8px;
+  }
+
+  .users {
+    width: 36px;
+    height: 36px;
+    right: -8px;
+    top: 24px;
+  }
+
+  .experience {
+    left: 8px;
+    bottom: 24px;
+    padding: 16px;
+    gap: 12px;
+    border-radius: 16px;
+  }
+
+  .check {
+    width: 40px;
+    height: 40px;
+  }
+
+  .check img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .experienceText {
+    gap: 4px;
+  }
+
+  .experienceLabel {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .experienceNumber {
+    font-size: 20px;
+    line-height: 24px;
+  }
+}

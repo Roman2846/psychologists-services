@@ -106,6 +106,17 @@
   }
 }
 
+@media (max-width: 1023px) {
+  .container {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .menuLogo {
+    gap: 32px;
+  }
+}
+
 @media (max-width: 767px) {
   .container {
     padding: 20px 16px;
@@ -120,5 +131,18 @@
 
   .nav {
     gap: 24px;
+  }
+
+  .auth {
+    width: 100%;
+    max-width: 303px;
+  }
+
+  .loginBtn,
+  .registerBtn {
+    width: auto;
+    flex: 1;
+    height: 44px;
+    font-size: 14px;
   }
 }
