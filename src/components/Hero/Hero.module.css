@@ -1,0 +1,181 @@
+.hero {
+  padding-top: 78px;
+  padding-bottom: 100px;
+}
+
+.container {
+  max-width: 1440px;
+  padding: 0 128px;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.content {
+  max-width: 595px;
+}
+
+.title {
+  margin-bottom: 20px;
+
+  font-size: 80px;
+  font-weight: 600;
+  line-height: 1.025;
+  letter-spacing: -0.02em;
+  color: #191a15;
+}
+
+.title span {
+  font-style: italic;
+  color: #54be96;
+}
+
+.description {
+  max-width: 510px;
+  margin-bottom: 40px;
+
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  color: #191a15;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+
+  padding: 18px 50px;
+  border-radius: 30px;
+  background-color: #54be96;
+  color: #fbfbfb;
+
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+
+  transition: background-color 250ms ease;
+}
+
+.link:hover,
+.link:focus-visible {
+  background-color: #36a379;
+}
+
+.link img {
+  width: 18px;
+  height: 18px;
+}
+
+.imageWrapper {
+  position: relative;
+  flex-shrink: 0;
+  width: 464px;
+}
+
+.heroImage {
+  display: block;
+  width: 464px;
+  height: 526px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.question {
+  position: absolute;
+  top: 185px;
+  left: -35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: #4535af;
+  transform: rotate(-15deg);
+}
+
+.question img {
+  width: 20px;
+  height: 20px;
+}
+
+.users {
+  position: absolute;
+  top: 38px;
+  right: -40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background-color: #fbc75e;
+  transform: rotate(15deg);
+}
+
+.users img {
+  width: 24px;
+  height: 24px;
+}
+
+.experience {
+  position: absolute;
+  bottom: 75px;
+  left: -101px;
+
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  padding: 32px;
+  border-radius: 20px;
+  background-color: #54be96;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 54px;
+  height: 54px;
+  border-radius: 13px;
+  background-color: #fbfbfb;
+}
+
+.check img {
+  width: 30px;
+  height: 30px;
+}
+
+.experienceText {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.experienceLabel {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 17px;
+  color: rgba(251, 251, 251, 0.5);
+}
+
+.experienceNumber {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 29px;
+  color: #fbfbfb;
+}
