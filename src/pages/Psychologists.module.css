@@ -20,3 +20,34 @@
   gap: 32px;
   margin-top: 32px;
 }
+
+.loadMore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 176px;
+  height: 48px;
+  margin: 64px auto 0;
+  padding: 14px 48px;
+  border: none;
+  border-radius: 30px;
+  background-color: #54be96;
+  color: #fbfbfb;
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 250ms ease;
+}
+
+.loadMore:hover {
+  background-color: #36a379;
+}
+
+.loadMore:focus-visible {
+  outline: 2px solid #36a379;
+  outline-offset: 4px;
+}

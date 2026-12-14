@@ -9,6 +9,7 @@ export default function Psychologists() {
   const [psychologists, setPsychologists] = useState<Psychologist[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
+  const [visibleCount, setVisibleCount] = useState(3);
 
   useEffect(() => {
     const fetchPsychologists = async () => {
@@ -26,6 +27,10 @@ export default function Psychologists() {
     fetchPsychologists();
   }, []);
 
+  const handleLoadMore = () => {
+    setVisibleCount((prev) => prev + 3);
+  };
+
   return (
     <section className={css.section}>
       <div className={css.container}>
@@ -36,13 +41,23 @@ export default function Psychologists() {
         {error && <p>{error}</p>}
 
         <div className={css.list}>
-          {psychologists.map((psychologist) => (
+          {psychologists.slice(0, visibleCount).map((psychologist) => (
             <PsychologistCard
               key={psychologist.id}
               psychologist={psychologist}
             />
           ))}
         </div>
+
+        {visibleCount < psychologists.length && (
+          <button
+            type="button"
+            className={css.loadMore}
+            onClick={handleLoadMore}
+          >
+            Load more
+          </button>
+        )}
       </div>
     </section>
   );

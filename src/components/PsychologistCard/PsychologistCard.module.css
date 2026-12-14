@@ -155,6 +155,12 @@
   transform: scale(1.1);
 }
 
+.favorite:focus-visible {
+  outline: 2px solid #36a379;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
 .details {
   display: flex;
   flex-direction: column;
@@ -209,6 +215,13 @@
   transition: color 250ms ease;
 }
 
-.readMore:hover {
-  color: #54be96;
+.readMore:hover,
+.readMore:focus-visible {
+  color: #36a379;
+}
+
+.readMore:focus-visible {
+  outline: 2px solid #36a379;
+  outline-offset: 4px;
+  border-radius: 4px;
 }
