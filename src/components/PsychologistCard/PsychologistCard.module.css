@@ -225,3 +225,103 @@
   outline-offset: 4px;
   border-radius: 4px;
 }
+
+.expanded {
+  margin-top: 48px;
+}
+
+.about:has(+ .expanded) {
+  margin-bottom: 0;
+}
+
+.reviews {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.reviewHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 16px;
+}
+
+.reviewAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(84, 190, 150, 0.2);
+
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #54be96;
+}
+
+.reviewer {
+  margin-bottom: 4px;
+
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #191a15;
+}
+
+.reviewRating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #191a15;
+}
+
+.reviewComment {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  color: rgba(25, 26, 21, 0.5);
+}
+
+.appointment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 227px;
+  max-width: 100%;
+  min-height: 48px;
+  margin-top: 40px;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 30px;
+  background-color: #54be96;
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+  color: #fbfbfb;
+
+  cursor: pointer;
+  transition: background-color 250ms ease;
+}
+
+.appointment:hover {
+  background-color: #36a379;
+}
+
+.appointment:focus-visible {
+  outline: 2px solid #36a379;
+  outline-offset: 4px;
+}

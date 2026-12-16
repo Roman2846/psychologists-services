@@ -2,25 +2,17 @@ import starIcon from "../../assets/icons/star.svg";
 import heartIcon from "../../assets/icons/heart.svg";
 import css from "./PsychologistCard.module.css";
 import heartFilledIcon from "../../assets/icons/heart-filled.svg";
+import { useState } from "react";
+import type { Psychologist } from "../../types/psychologist";
 
 interface PsychologistCardProps {
-  psychologist: {
-    name: string;
-    avatar_url: string;
-    experience: string;
-    reviews: unknown[];
-    price_per_hour: number;
-    rating: number;
-    license: string;
-    specialization: string;
-    initial_consultation: string;
-    about: string;
-  };
+  psychologist: Psychologist;
 }
 
 export default function PsychologistCard({
   psychologist,
 }: PsychologistCardProps) {
+  const [isExpanded, setIsExpanded] = useState(false);
   const {
     name,
     avatar_url,
@@ -31,6 +23,7 @@ export default function PsychologistCard({
     specialization,
     initial_consultation,
     about,
+    reviews,
   } = psychologist;
 
   return (
@@ -109,9 +102,44 @@ export default function PsychologistCard({
 
         <p className={css.about}>{about}</p>
 
-        <button type="button" className={css.readMore}>
-          Read more
-        </button>
+        {!isExpanded ? (
+          <button
+            type="button"
+            className={css.readMore}
+            onClick={() => setIsExpanded(true)}
+          >
+            Read more
+          </button>
+        ) : (
+          <div className={css.expanded}>
+            <ul className={css.reviews}>
+              {reviews.map((review, index) => (
+                <li key={index} className={css.review}>
+                  <div className={css.reviewHeader}>
+                    <div className={css.reviewAvatar}>
+                      {review.reviewer.charAt(0).toUpperCase()}
+                    </div>
+
+                    <div>
+                      <p className={css.reviewer}>{review.reviewer}</p>
+
+                      <div className={css.reviewRating}>
+                        <img src={starIcon} alt="" width={16} height={16} />
+                        <span>{review.rating.toFixed(1)}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className={css.reviewComment}>{review.comment}</p>
+                </li>
+              ))}
+            </ul>
+
+            <button type="button" className={css.appointment}>
+              Make an appointment
+            </button>
+          </div>
+        )}
       </div>
     </article>
   );
