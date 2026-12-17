@@ -4,6 +4,7 @@ import css from "./PsychologistCard.module.css";
 import heartFilledIcon from "../../assets/icons/heart-filled.svg";
 import { useState } from "react";
 import type { Psychologist } from "../../types/psychologist";
+import AppointmentModal from "../AppointmentModal/AppointmentModal";
 
 interface PsychologistCardProps {
   psychologist: Psychologist;
@@ -13,6 +14,7 @@ export default function PsychologistCard({
   psychologist,
 }: PsychologistCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isAppointmentOpen, setIsAppointmentOpen] = useState(false);
   const {
     name,
     avatar_url,
@@ -135,12 +137,23 @@ export default function PsychologistCard({
               ))}
             </ul>
 
-            <button type="button" className={css.appointment}>
+            <button
+              type="button"
+              className={css.appointment}
+              onClick={() => setIsAppointmentOpen(true)}
+            >
               Make an appointment
             </button>
           </div>
         )}
       </div>
+
+      {isAppointmentOpen && (
+        <AppointmentModal
+          psychologist={psychologist}
+          onClose={() => setIsAppointmentOpen(false)}
+        />
+      )}
     </article>
   );
 }

@@ -180,7 +180,7 @@
   color: #fbfbfb;
 }
 
-@media (max-width: 1199px) {
+@media (max-width: 1400px) {
   .hero {
     padding-top: 60px;
     padding-bottom: 80px;
@@ -226,7 +226,7 @@
   }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1000px) {
   .container {
     flex-direction: column;
     padding: 0 32px;
@@ -256,7 +256,7 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 770px) {
   .hero {
     padding-top: 40px;
     padding-bottom: 48px;
