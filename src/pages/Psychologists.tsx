@@ -3,6 +3,7 @@ import Filters from "../components/Filters/Filters";
 import PsychologistCard from "../components/PsychologistCard/PsychologistCard";
 import { getPsychologists } from "../services/psychologists";
 import type { Psychologist } from "../types/psychologist";
+import Loader from "../components/Loader/Loader";
 import css from "./Psychologists.module.css";
 
 export default function Psychologists() {
@@ -36,7 +37,7 @@ export default function Psychologists() {
       <div className={css.container}>
         <Filters />
 
-        {isLoading && <p>Loading...</p>}
+        {isLoading && <Loader />}
 
         {error && <p>{error}</p>}
 

@@ -1,0 +1,287 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: rgba(25, 26, 21, 0.6);
+}
+
+.modal {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 566px;
+  max-height: calc(100dvh - 32px);
+  padding-top: 64px;
+  overflow: hidden;
+  border-radius: 30px;
+  background-color: #fbfbfb;
+}
+
+.modalContent {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: calc(100dvh - 96px);
+  padding: 0 64px 64px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+.modalContent::-webkit-scrollbar {
+  display: none;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.close img {
+  width: 32px;
+  height: 32px;
+}
+
+.close:focus-visible {
+  outline: 2px solid #36a379;
+  outline-offset: 4px;
+}
+
+.title {
+  margin-bottom: 20px;
+
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 48px;
+  letter-spacing: -0.02em;
+  color: #191a15;
+}
+
+.description {
+  margin-bottom: 40px;
+
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  color: rgba(25, 26, 21, 0.5);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+  padding: 16px 18px;
+
+  border: 1px solid rgba(25, 26, 21, 0.1);
+  border-radius: 12px;
+  background-color: transparent;
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #191a15;
+
+  transition: border-color 250ms ease;
+}
+
+.input::placeholder {
+  color: #191a15;
+  opacity: 1;
+}
+
+.input:hover,
+.input:focus {
+  border-color: #54be96;
+}
+
+.input:focus {
+  outline: none;
+}
+
+.passwordWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.passwordInput {
+  padding-right: 52px;
+}
+
+.togglePassword {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.togglePassword img {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.togglePassword:focus-visible {
+  outline: 2px solid #36a379;
+  outline-offset: 4px;
+}
+
+.submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 52px;
+  margin-top: 22px;
+  padding: 16px;
+
+  border: none;
+  border-radius: 30px;
+  background-color: #54be96;
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+  color: #fbfbfb;
+
+  cursor: pointer;
+  transition: background-color 250ms ease;
+}
+
+.submit:hover {
+  background-color: #36a379;
+}
+
+.submit:focus-visible {
+  outline: 2px solid #36a379;
+  outline-offset: 4px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.error {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: #e74a3b;
+}
+
+.input[aria-invalid="true"] {
+  border-color: #e74a3b;
+}
+
+@media (max-width: 770px) {
+  .modal {
+    max-width: 480px;
+    padding-top: 48px;
+    border-radius: 24px;
+  }
+
+  .modalContent {
+    max-height: calc(100dvh - 80px);
+    padding: 0 32px 32px;
+  }
+
+  .close {
+    top: 12px;
+    right: 12px;
+  }
+
+  .title {
+    margin-bottom: 16px;
+    font-size: 32px;
+    line-height: 38px;
+  }
+
+  .description {
+    margin-bottom: 32px;
+  }
+
+  .form {
+    gap: 16px;
+  }
+
+  .submit {
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .backdrop {
+    padding: 12px;
+  }
+
+  .modal {
+    max-height: calc(100dvh - 24px);
+  }
+
+  .modalContent {
+    max-height: calc(100dvh - 72px);
+    padding: 0 16px 24px;
+  }
+
+  .title {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .description {
+    font-size: 14px;
+    line-height: 20px;
+    margin-bottom: 24px;
+  }
+
+  .form {
+    gap: 12px;
+  }
+
+  .submit {
+    margin-top: 12px;
+  }
+}

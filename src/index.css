@@ -55,6 +55,10 @@ textarea {
   min-height: 100vh;
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 .home-layout {
   position: relative;
   isolation: isolate;
