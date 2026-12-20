@@ -152,6 +152,14 @@
   opacity: 0;
 }
 
+.isFavorite .heartDefault {
+  opacity: 0;
+}
+
+.isFavorite .heartFilled {
+  opacity: 1;
+}
+
 .favorite:hover,
 .favorite:focus-visible {
   transform: scale(1.1);

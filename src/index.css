@@ -55,6 +55,17 @@ textarea {
   min-height: 100vh;
 }
 
+.app-layout {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-layout > main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 html {
   scrollbar-gutter: stable;
 }

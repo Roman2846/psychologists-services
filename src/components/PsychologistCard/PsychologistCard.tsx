@@ -3,8 +3,11 @@ import heartIcon from "../../assets/icons/heart.svg";
 import css from "./PsychologistCard.module.css";
 import heartFilledIcon from "../../assets/icons/heart-filled.svg";
 import { useState } from "react";
+import toast from "react-hot-toast";
 import type { Psychologist } from "../../types/psychologist";
 import AppointmentModal from "../AppointmentModal/AppointmentModal";
+import { useAuthStore } from "../../store/authStore";
+import { useFavoritesStore } from "../../store/favoritesStore";
 
 interface PsychologistCardProps {
   psychologist: Psychologist;
@@ -15,6 +18,17 @@ export default function PsychologistCard({
 }: PsychologistCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [isAppointmentOpen, setIsAppointmentOpen] = useState(false);
+  const user = useAuthStore((state) => state.user);
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+
+  const isFavorite = useFavoritesStore((state) =>
+    user
+      ? (state.favorites[user.uid]?.includes(psychologist.id) ?? false)
+      : false,
+  );
+
+  const toggleFavorite = useFavoritesStore((state) => state.toggleFavorite);
+
   const {
     name,
     avatar_url,
@@ -27,6 +41,17 @@ export default function PsychologistCard({
     about,
     reviews,
   } = psychologist;
+
+  const handleFavorite = () => {
+    if (!isAuthenticated || !user) {
+      toast.error("Please log in to add psychologists to favorites.", {
+        id: "favorites-auth-error",
+      });
+      return;
+    }
+
+    toggleFavorite(user.uid, psychologist.id);
+  };
 
   return (
     <article className={css.card}>
@@ -61,8 +86,12 @@ export default function PsychologistCard({
 
             <button
               type="button"
-              className={css.favorite}
-              aria-label="Add to favorites"
+              className={`${css.favorite} ${isFavorite ? css.isFavorite : ""}`}
+              onClick={handleFavorite}
+              aria-label={
+                isFavorite ? "Remove from favorites" : "Add to favorites"
+              }
+              aria-pressed={isFavorite}
             >
               <img
                 className={css.heartDefault}

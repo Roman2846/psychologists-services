@@ -1,5 +1,5 @@
 .section {
-  min-height: 100vh;
+  flex: 1;
   background-color: #f3f3f3;
   padding: 64px 0 100px;
 }

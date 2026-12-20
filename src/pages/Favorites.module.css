@@ -1,0 +1,44 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 80px 16px;
+  text-align: center;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #191a15;
+}
+
+.text {
+  max-width: 400px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(25, 26, 21, 0.5);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  border-radius: 30px;
+  background-color: #54be96;
+  color: #fbfbfb;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color 250ms ease;
+}
+
+.link:hover {
+  background-color: #36a379;
+}
+
+.link:focus-visible {
+  outline: 2px solid #36a379;
+  outline-offset: 4px;
+}
