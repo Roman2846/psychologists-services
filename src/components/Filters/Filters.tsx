@@ -10,11 +10,17 @@ const options = [
   "Popular",
   "Not popular",
   "Show all",
-];
+] as const;
 
-export default function Filters() {
+export type FilterOption = (typeof options)[number];
+
+interface FiltersProps {
+  selected: FilterOption;
+  onChange: (option: FilterOption) => void;
+}
+
+export default function Filters({ selected, onChange }: FiltersProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [selected, setSelected] = useState("A to Z");
 
   const filtersRef = useRef<HTMLDivElement>(null);
 
@@ -45,8 +51,8 @@ export default function Filters() {
     };
   }, [isOpen]);
 
-  const handleSelect = (option: string) => {
-    setSelected(option);
+  const handleSelect = (option: FilterOption) => {
+    onChange(option);
     setIsOpen(false);
   };
 
