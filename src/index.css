@@ -93,3 +93,9 @@ html {
   z-index: -1;
   pointer-events: none;
 }
+
+@media (max-width: 770px) {
+  html {
+    scrollbar-gutter: auto;
+  }
+}

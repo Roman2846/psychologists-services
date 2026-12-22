@@ -150,6 +150,7 @@ export default function AppointmentModal({
                 type="text"
                 placeholder="Name"
                 aria-label="Name"
+                autoComplete="name"
                 {...register("name")}
               />
 
@@ -165,6 +166,7 @@ export default function AppointmentModal({
                   type="tel"
                   placeholder="+380"
                   aria-label="Phone"
+                  autoComplete="tel"
                   {...register("phone")}
                 />
 
@@ -225,6 +227,7 @@ export default function AppointmentModal({
                 type="email"
                 placeholder="Email"
                 aria-label="Email"
+                autoComplete="email"
                 {...register("email")}
               />
 

@@ -236,6 +236,7 @@
   .auth {
     width: 100%;
     max-width: 303px;
+    justify-content: center;
   }
 
   .loginBtn,

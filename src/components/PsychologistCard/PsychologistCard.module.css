@@ -440,21 +440,28 @@
   }
 
   .actions {
-    gap: 8px;
+    flex-wrap: nowrap;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 18px;
   }
 
-  .rating::after {
-    display: none;
+  .rating {
+    gap: 4px;
   }
 
-  .detailsRow {
-    flex-direction: column;
-    align-items: flex-start;
+  .rating,
+  .price {
+    white-space: nowrap;
   }
 
-  .about,
-  .reviewComment {
-    font-size: 14px;
-    line-height: 20px;
+  .favorite {
+    width: 24px;
+    height: 24px;
+  }
+
+  .favorite img {
+    width: 24px;
+    height: 24px;
   }
 }

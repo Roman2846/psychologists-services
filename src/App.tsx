@@ -1,12 +1,15 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { useAuth } from "./hooks/useAuth";
 import { Toaster } from "react-hot-toast";
 
 import Header from "./components/Header/Header";
 import Home from "./pages/Home";
-import Psychologists from "./pages/Psychologists";
-import Favorites from "./pages/Favorites";
 import PrivateRoute from "./components/PrivateRoute/PrivateRoute";
+import Loader from "./components/Loader/Loader";
+
+const Psychologists = lazy(() => import("./pages/Psychologists"));
+const Favorites = lazy(() => import("./pages/Favorites"));
 
 export default function App() {
   const location = useLocation();
@@ -47,18 +50,20 @@ export default function App() {
       />
 
       <main>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/psychologists" element={<Psychologists />} />
-          <Route
-            path="/favorites"
-            element={
-              <PrivateRoute>
-                <Favorites />
-              </PrivateRoute>
-            }
-          />
-        </Routes>
+        <Suspense fallback={<Loader />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/psychologists" element={<Psychologists />} />
+            <Route
+              path="/favorites"
+              element={
+                <PrivateRoute>
+                  <Favorites />
+                </PrivateRoute>
+              }
+            />
+          </Routes>
+        </Suspense>
       </main>
     </div>
   );

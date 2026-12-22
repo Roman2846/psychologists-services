@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-import heroImage from "../../assets/images/hero.jpg";
+import heroImage from "../../assets/images/hero.webp";
 import arrowIcon from "../../assets/icons/arrow-up-right.svg";
 import checkIcon from "../../assets/icons/check.svg";
 import questionIcon from "../../assets/icons/question.svg";
