@@ -1,75 +1,90 @@
-# React + TypeScript + Vite
+# Psychologists Services
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive web application that helps users explore psychologists,
+compare their services, save favorites, and fill out appointment forms.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Responsive design for desktop, tablet, and mobile devices
+- User registration, login, and logout
+- Firebase Authentication
+- Psychologists catalog with sorting and filtering
+- Server-side pagination using Firebase Realtime Database
+- Personal favorites list with persistent storage
+- Protected routes for authenticated users
+- Expandable psychologist cards with customer reviews
+- Appointment modal with form validation
+- Toast notifications and loading indicators
+- Lazy loading and optimized image assets
 
-## React Compiler
+## Technologies
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- TypeScript
+- Vite
+- React Router
+- Firebase Authentication
+- Firebase Realtime Database
+- Zustand
+- React Hook Form
+- Yup
+- React Hot Toast
+- CSS Modules
+- ESLint
 
-## Expanding the ESLint configuration
+## Pages
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Home** — introduction to the platform.
+- **Psychologists** — catalog with filters, reviews, and appointment forms.
+- **Favorites** — private page with saved psychologists.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Getting Started
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Clone the repository:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/Roman2846/psychologists-services.git
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Install dependencies:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+cd psychologists-services
+npm install
 ```
+
+Create a local environment file:
+
+```bash
+cp .env.example .env.local
+```
+
+Fill in the Firebase configuration values in `.env.local`.
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+## Available Scripts
+
+- `npm run dev` — start the development server.
+- `npm run build` — create a production build.
+- `npm run lint` — check code quality.
+- `npm run preview` — preview the production build.
+
+## Design and Technical Requirements
+
+- Figma Design: [Design link](https://www.figma.com/design/I5vjNb0NsJOpQRnRpMloSY/Psychologists.Services?node-id=0-1&p=f&t=i57RIGPqcezMISFh-0)
+- Technical Requirements: [Task description](https://docs.google.com/document/d/1PrTxBn6HQbb0Oz17g5_zvyLGIOZg0TIP3HPaEEp6ZLs/edit?tab=t.0)
+
+## Live Demo
+
+[Psychologists Services](DEPLOYMENT_URL)
+
+## Author
+
+Roman Krasivskiy
+
+GitHub: [Roman2846](https://github.com/Roman2846)
