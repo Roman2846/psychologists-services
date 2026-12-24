@@ -81,7 +81,7 @@ npm run dev
 
 ## Live Demo
 
-[Psychologists Services](DEPLOYMENT_URL)
+[Psychologists Services](https://psychologists-services-psi.vercel.app/)
 
 ## Author
 
